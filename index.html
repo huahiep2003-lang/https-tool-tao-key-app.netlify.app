@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PRIME AIMLOCK · Key Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0d14;
+            font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+            color: #eef3fc;
+        }
+        .card {
+            max-width: 440px;
+            width: 100%;
+            background: #141c2a;
+            border-radius: 32px;
+            padding: 28px 24px 24px;
+            border: 1px solid #27344a;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #1f2b3d;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #b0d4ff, #4a9eff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header .sub {
+            font-size: 13px;
+            color: #7a94b8;
+            font-weight: 500;
+            margin-top: 2px;
+            letter-spacing: 2px;
+        }
+        .section {
+            margin: 20px 0 16px;
+        }
+        .section label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #b0c8e8;
+            margin-bottom: 6px;
+        }
+        .section select {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0e1624;
+            border: 1px solid #2a3a52;
+            border-radius: 14px;
+            color: #eef3fc;
+            font-size: 16px;
+            font-weight: 500;
+            appearance: none;
+            outline: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .section select:focus {
+            border-color: #4a7fc9;
+            box-shadow: 0 0 0 3px rgba(60, 130, 200, 0.2);
+        }
+        .section select option {
+            background: #141c2a;
+            color: #eef3fc;
+        }
+        .key-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .key-row input {
+            flex: 1;
+            padding: 14px 16px;
+            background: #0e1624;
+            border: 1px solid #2a3a52;
+            border-radius: 14px;
+            color: #f0f7ff;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            outline: none;
+            user-select: all;
+        }
+        .key-row input::placeholder {
+            color: #4a6180;
+            font-weight: 400;
+        }
+        .key-row input:focus {
+            border-color: #4a7fc9;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .btn-group button {
+            flex: 1;
+            padding: 14px 0;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .btn-primary {
+            background: #1b7ac9;
+            color: #fff;
+            border-color: #3a96e0;
+        }
+        .btn-primary:hover {
+            background: #2a8add;
+            border-color: #5aacec;
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+        .btn-secondary {
+            background: #1f2a3e;
+            color: #c0d4f0;
+            border-color: #2f405a;
+        }
+        .btn-secondary:hover {
+            background: #2c3b54;
+            border-color: #3f5a7a;
+        }
+        .btn-copy {
+            background: #1f2a3e;
+            color: #c0d4f0;
+            border-color: #2f405a;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+            border: 1px solid #2f405a;
+        }
+        .btn-copy:hover {
+            background: #2c3b54;
+            border-color: #3f5a7a;
+        }
+        .status {
+            margin-top: 18px;
+            padding: 12px 16px;
+            background: #0e1624;
+            border-radius: 14px;
+            color: #b0c8e8;
+            font-size: 14px;
+            border-left: 4px solid #2a6a9a;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+        }
+        .footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #4f6a8a;
+            text-align: center;
+            border-top: 1px solid #1f2b3d;
+            padding-top: 16px;
+        }
+        .footer strong {
+            color: #7aa3d0;
+        }
+        .note {
+            background: #0e1624;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #8aa3c4;
+            border-left: 3px solid #3a6a8a;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <h1>🔐 PRIME AIMLOCK</h1>
+        <div class="sub">KEY GENERATOR · TANTAIWEAK</div>
+    </div>
+
+    <div class="section">
+        <label for="period">Chọn thời hạn key</label>
+        <select id="period">
+            <option value="TANTAIWEAK-I2LCP39-19284AJ">📆 1 ngày</option>
+            <option value="TANTAIWEAK-AW39M-TJ494">📅 1 tuần</option>
+            <option value="TANTAIWEAK-ARIM0-Top33i" selected>📊 1 tháng</option>
+            <option value="TANTAIWEAK-SpRi5-Jo3bp32">♾️ Vĩnh viễn</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label for="keyField">Key kích hoạt</label>
+        <div class="key-row">
+            <input type="text" id="keyField" readonly placeholder="Chọn thời hạn và bấm 'Tạo key'">
+            <button class="btn-copy" id="copyBtn">📋 Sao chép</button>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-primary" id="genBtn">🔑 Tạo key</button>
+        <button class="btn-secondary" id="resetBtn">⟳ Làm mới</button>
+    </div>
+
+    <div class="status" id="statusMsg">▶ Sẵn sàng · chọn thời hạn và tạo key.</div>
+    <div class="note">📌 Key là chuỗi mặc định · không mã hóa hex/base64 · dùng trực tiếp để kích hoạt webclip PRIME AIMLOCK.</div>
+    <div class="footer"><strong>Lưu ý:</strong> Key tương ứng với thời hạn đã chọn · nhập chính xác để kích hoạt.</div>
+</div>
+
+<script>
+    (function() {
+        const periodSelect = document.getElementById('period');
+        const keyField = document.getElementById('keyField');
+        const genBtn = document.getElementById('genBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        const labelMap = {
+            'TANTAIWEAK-I2LCP39-19284AJ': '1 ngày',
+            'TANTAIWEAK-AW39M-TJ494': '1 tuần',
+            'TANTAIWEAK-ARIM0-Top33i': '1 tháng',
+            'TANTAIWEAK-SpRi5-Jo3bp32': 'Vĩnh viễn'
+        };
+
+        function setStatus(text, success = true) {
+            statusMsg.textContent = '▶ ' + text;
+            statusMsg.style.borderLeftColor = success ? '#2a8a5a' : '#b04a4a';
+        }
+
+        function generate() {
+            const key = periodSelect.value;
+            const label = labelMap[key] || 'không xác định';
+            keyField.value = key;
+            setStatus(`✅ Đã tạo key · thời hạn: ${label} · sẵn sàng dùng.`, true);
+        }
+
+        function copyKey() {
+            const val = keyField.value;
+            if (!val) {
+                setStatus('⚠️ Chưa có key · hãy tạo trước.', false);
+                return;
+            }
+            navigator.clipboard.writeText(val)
+                .then(() => setStatus('📌 Đã sao chép key vào clipboard.', true))
+                .catch(() => {
+                    keyField.select();
+                    document.execCommand('copy');
+                    setStatus('📌 Đã sao chép (dự phòng).', true);
+                });
+        }
+
+        function resetForm() {
+            keyField.value = '';
+            periodSelect.selectedIndex = 2; // mặc định 1 tháng
+            setStatus('⟳ Đã làm mới · chọn thời hạn và tạo key.', true);
+        }
+
+        genBtn.addEventListener('click', generate);
+        copyBtn.addEventListener('click', copyKey);
+        resetBtn.addEventListener('click', resetForm);
+
+        // Tạo key mặc định khi tải trang
+        window.addEventListener('load', generate);
+    })();
+</script>
+</body>
+</html>
